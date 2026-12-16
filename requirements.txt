@@ -1,0 +1,2 @@
+# CPU verification environment (Python 3.12)
+numpy==2.5.5
