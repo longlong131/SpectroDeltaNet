@@ -1,6 +1,6 @@
 # Reproducing the comparisons
 
-Run `python check_metrics.py` from the repository root. A failed comparison raises an exception. This command reads archived outputs and does not train a model.
+Run `python verify.py` from the repository root. A failed comparison raises an exception. This command reads archived outputs and does not train a model.
 
 ## Spectral calibration
 
@@ -15,6 +15,16 @@ The archived force-set file contains 3,009 FORCE_SETS entries. Of the 798 entrie
 ## Prospective calculations
 
 `results/stage2_prospective_vasp/prospective_per_crystal.csv` records multiple prediction modes. The check selects the primary initial-geometry evaluation, comparing the raw potential with the single-fit calibrated model. For the 13 completed cases it evaluates the positive-spectrum proxy against `F300_true_be_mev`. The three real-frequency cases are a subset of those 13 and use `F300_true_tp_mev` as the Phonopy reference.
+
+## Scale and shape (Figure 4 and Table 2)
+
+Run `python check_spectra.py` for these comparisons alone. The script exchanges mean wavenumbers between the neural scaling and full model predictions, keeping the normalized shape of each spectrum fixed. It recomputes all four mean absolute errors, the interaction, and the symmetric scale and shape contributions at 300 K against the 160-bin reference. A negative change means a lower error. Each 95% percentile interval uses 10,000 resamples of chemical systems with seeds 42, 43 and 44 for scale, shape and total change. Expected values are in `swap_300K.csv`.
+
+## Two-point compression (Figure 5 and Table S7)
+
+The same script replaces each real-frequency reference spectrum by two equally weighted frequencies. It checks the arithmetic and logarithmic means and compares the free energy and entropy against the original spectrum across 11 temperatures. The reported statistics are mean, median, 95th percentile and maximum absolute difference. At 300 K the mean free-energy deviation is approximately 0.18035 meV per atom. Expected values are in `two_point.csv`.
+
+Both reference tables are subsets of the original analysis output in `results/stage2_deepening/`. The check calculates the observables from the archived spectra before comparing them with the tabulated values. It does not refit models or recompute the separate direct-moment baselines.
 
 ## Research scripts
 
