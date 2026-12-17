@@ -19,3 +19,7 @@ POTCAR*
 *.pdf
 *.pem
 *.key
+recomputed/
+rebuilt_inputs/
+runs/
+.ruff_cache/

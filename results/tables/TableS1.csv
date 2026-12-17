@@ -1,0 +1,8 @@
+Dataset / Protocol,Total N,Real-Freq N,Unique Chemsys,Evaluation Scope
+MP Phonon v1.2 Common Aligned,"2,061","1,368","1,536","1,123 real-freq chemsys across 3 uMLIPs"
+Chemsys 5-Fold Development,"1,884","1,309","1,424","1,082 real-freq chemsys; zero fold overlap"
+Primary-Element-Grouped 5-Fold,"1,884","1,309","1,424","197 unseen-element / 1,687 seen-only"
+High-ID Non-Temporal Holdout,177,59,145,49 real-freq chemsys; tail identifiers
+JANAF-Excluded Train → Eval,"1,711 → 87",87,79,33 Bartel-exact + 37 other + 17 elemental
+Cross-Code Petretto / Han & Cheng OOF,240 / 623,240 / 623,213 / 585,81 shared MP IDs; 578 zero-imag PBE
+Prospective Blind VASP (18 fixed),13 pos-proxy,3,13,5 incomplete excluded; 5 Γ + 5 non-Γ imag + 3 real-freq

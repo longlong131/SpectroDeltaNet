@@ -1,0 +1,4 @@
+Potential,Scope,3-Seed WD1 (±SD),Main WD1,ΔWD1,Ref. F300,Main F300,ΔF300
+CHGNet,Chemsys 5-fold,21.562 (±0.643),21.579,-0.459,5.427,5.367,-0.060
+MACE-MP-0,Chemsys 5-fold,16.205 (±0.329),16.130,-0.070,4.123,4.212,+0.089
+MACE-MPA-0,Chemsys 5-fold,13.091 (±0.113),12.581,+0.175,3.268,3.466,+0.197

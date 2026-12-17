@@ -24,6 +24,6 @@ def verify_files():
 
 if __name__ == "__main__":
     verify_files()
-    for script in ("example_two_point.py", "check_metrics.py", "check_spectra.py"):
+    for script in ("example_two_point.py", "check_metrics.py", "check_spectra.py", "check_tables.py"):
         subprocess.run([sys.executable, "-I", "-B", script], cwd=ROOT, check=True)
     print("All archived comparisons passed.")

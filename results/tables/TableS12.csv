@@ -1,0 +1,11 @@
+Diagnostic Type,Potential,NAC Flag / Dim,N / Consensus Formula,Full - Scale-Wide [95% CI] / Spearman ρ
+NAC Stratum,CHGNet,Without NAC,N = 1083 (735 rf),"ΔWD1 -6.65 [-7.82, -5.60] cm-1 | ΔF300 -1.32 [-1.75, -0.88] meV/at"
+NAC Stratum,CHGNet,With NAC,N = 801 (574 rf),"ΔWD1 -5.94 [-7.50, -4.64] cm-1 | ΔF300 -0.49 [-0.93, -0.07] meV/at"
+NAC Stratum,MACE-MP-0,Without NAC,N = 1083 (735 rf),"ΔWD1 -1.03 [-1.63, -0.39] cm-1 | ΔF300 -0.47 [-0.76, -0.18] meV/at"
+NAC Stratum,MACE-MP-0,With NAC,N = 801 (574 rf),"ΔWD1 -2.57 [-4.20, -1.24] cm-1 | ΔF300 -0.91 [-1.36, -0.54] meV/at"
+SISSO (y),CHGNet,1D,+1.24499 -0.16627 * (Vat+Kstiff),"ρ(Vat) = +0.259, ρ(fion) = +0.239"
+SISSO (y),CHGNet,2D,+1.05223 -0.12490 * (Vat+Kstiff) -0.08008 * (fion*Kstiff),"ρ(Vat) = +0.259, ρ(fion) = +0.239"
+SISSO (y),MACE-MP-0,1D,+0.16156 +0.40164 * (σdev-fion),"ρ(Vat) = +0.294, ρ(fion) = +0.235"
+SISSO (y),MACE-MP-0,2D,"+0.34670 -0.11975 * (dEN+dmin) -0.05468 * (dEN+ω1,u)","ρ(Vat) = +0.294, ρ(fion) = +0.235"
+SISSO (y),MACE-MPA-0,1D,+0.04457 +0.15394 * (σdev-fion),"ρ(Vat) = +0.171, ρ(fion) = +0.165"
+SISSO (y),MACE-MPA-0,2D,+0.06323 -0.04313 * (PV+dEN) +1.46903 * (σdev/Kstiff),"ρ(Vat) = +0.171, ρ(fion) = +0.165"

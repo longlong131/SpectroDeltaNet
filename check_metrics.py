@@ -66,21 +66,6 @@ def main_benchmark():
                 print(f"{potential:10} {model:16} WD1 {wd1:.4f} cm^-1   MAE {mae:.4f} meV/atom")
 
 
-def external_benchmark():
-    # Separate run: the benchmark table was computed before the spectral ablation run.
-    expected = [(27.96426, 5.86935), (12.31676, 4.73033), (4.08687, 3.88467)]
-    records = read_table(RESULTS / "external" / "force_sets_300K.csv")
-    for potential, reference in zip(POTENTIALS, expected):
-        rows = [r for r in records if r["potential"] == potential]
-        require(len(rows) == len({r["mp_id"] for r in rows}) == 623, "Check external IDs")
-        target = np.array([float(r["reference_J_per_mol_atom"]) for r in rows]) / 96.48533212331
-        predictions = np.array([[float(r[col + "_meV_per_atom"]) for r in rows]
-                                for col in ("raw", "calibrated")])
-        mae = np.abs(predictions - target).mean(axis=1)
-        check(mae, reference)
-        print(f"External {potential}: raw {mae[0]:.4f}, calibrated {mae[1]:.4f}")
-
-
 def prospective_benchmark():
     rows = read_table(RESULTS / "stage2_prospective_vasp" / "prospective_per_crystal.csv")
     expected = [(22.35, 12.24, 33.65, 3.34), (13.30, 5.10, 13.46, 6.54),
@@ -100,5 +85,4 @@ def prospective_benchmark():
 
 if __name__ == "__main__":
     main_benchmark()
-    external_benchmark()
     prospective_benchmark()

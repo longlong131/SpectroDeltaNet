@@ -1,38 +1,39 @@
 # SpectroDeltaNet
 
-Research code and archived predictions for *Resolving Frequency-Scale and Spectral-Shape Errors in Machine-Learned Phonon Thermodynamics*.
+Code, processed inputs and held-out predictions for *Resolving Frequency-Scale and Spectral-Shape Errors in Machine-Learned Phonon Thermodynamics*.
 
-SpectroDeltaNet calibrates a phonon density of states calculated with a frozen interatomic potential. The benchmark compares frequency scaling against a learned change in spectral shape. The two-point example illustrates which spectral moments can be preserved while changing the free energy.
+SpectroDeltaNet corrects the phonon density of states from a fixed interatomic potential. Exchanging the predicted mean frequency and normalized spectral shape between two models separates their contributions to the vibrational free-energy error.
 
-## Recompute the reported errors
+## Verify the results
 
-Run these commands from a clean checkout with Python 3.12. The verification scripts use NumPy and the standard library. They run on CPU and read the data included here.
+Use Python 3.12 in a clean environment. From the repository root, run
 
 ```shell
 python -m pip install -r requirements.txt
 python verify.py
 ```
 
-The command verifies SHA-256 checksums and runs the three scripts below. It stops on any mismatch. The expected final line is `All archived comparisons passed.`
+This CPU check requires only NumPy and the files in this repository. It verifies checksums, tests the two-frequency construction, integrates the predicted spectra and recomputes paired intervals by resampling chemical systems. The last line on success is `All archived comparisons passed.`
 
-| Script | Results checked |
-|---|---|
-| `example_two_point.py` | Moment preservation in Eq. 4 on a synthetic spectrum |
-| `check_metrics.py` | Main spectral and free-energy errors, 623 external records and prospective subsets |
-| `check_spectra.py` | Fig. 4 and Table 2, 300 K scale and shape decomposition with intervals on the 160-bin reference. Fig. 5 and Table S7, two-point free energy and entropy deviations on 1,309 crystals |
+## 300 K vibrational free energy
 
-The example uses four synthetic frequencies. The verification script checks seven methods on each of three potentials. It integrates spectra on the bin centers supplied with the predictions and checks that chemical systems do not cross test folds. Spectral distances use all 1,884 records. The primary free-energy comparison uses 1,309 real-frequency crystals.
+Mean absolute errors in meV per atom. Each crystal contributes once. The main comparison uses 1,309 crystals with real reference frequencies across five chemical-system folds. Both neural methods use the same test partitions.
 
-| Potential | Raw | Neural scaling | Spectral calibration |
+| Potential | Uncorrected | SDN-Scale-Wide | SDN-Full |
 |---|---:|---:|---:|
 | CHGNet | 27.151 | 6.316 | 5.362 |
 | MACE-MP-0 | 13.232 | 4.880 | 4.217 |
 | MACE-MPA-0 | 4.538 | 3.497 | 3.463 |
 
-Entries are 300 K vibrational free-energy mean absolute errors in meV per atom. The external force-set comparison and the prospective calculations have different reference values and sample definitions. See [Reproducing the comparisons](REPRODUCE.md).
+The external comparisons in Figure 6b and Tables S10 and S13 use the same out-of-fold predictions with independent reference calculations. For the 623 Han and Cheng force sets, the three SDN-Full errors are 5.724, 4.622 and 3.755 meV per atom. The 578 zero-imaginary-weight records are a subset. The 240 Petretto records share 81 crystal IDs with the 623-record set.
 
-## Scope
+## Files
 
-The research scripts document training and analysis. Full retraining requires upstream structures, intermediate graph and spectral features, separate potential environments and model weights. The repository does not include a turnkey training environment, VASP inputs or a complete reproduction of every figure.
+- [Article and supplementary tables](results/tables) contain the reported values at publication precision.
+- [Spectra and direct-moment predictions](results/stage2_deepening) include the spectral swaps, discretization tests and two-point compression results.
+- [Neural moment controls](results/stage2_neural_moment_control) include predictions for both neural readouts in Table S13.
+- [External comparisons](results/external) and [prospective calculations](results/stage2_prospective_vasp) have separate reference conventions.
+- [Reproduction instructions](REPRODUCE.md) describe individual checks, analysis scripts, training commands and the scope of each benchmark.
+- [Sources and attribution](SOURCES.md) lists the upstream datasets and software.
 
-See [Data sources and use conditions](SOURCES.md) before using the data. No general software license has been granted for this snapshot.
+The archived checks evaluate saved predictions. New training runs require additional packages and can differ across hardware and software versions.

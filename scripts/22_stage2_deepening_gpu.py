@@ -500,6 +500,7 @@ def run_backbone_production(args, m04, m06, bb: str, device):
                 fold_of_idx[id_to_idx[m]] = fn
 
     cs_npz = {
+        "real_frequencies": df_all.iloc[cs_sorted]["phonon_stability_class"].to_numpy() == "real_frequencies",
         "mp_ids": np.array([all_mp_ids[i] for i in cs_sorted]),
         "chemsys": np.array([df_all.iloc[i]["chemsys"] for i in cs_sorted]),
         "folds": np.array([fold_of_idx[i] for i in cs_sorted]),
@@ -522,7 +523,10 @@ def run_backbone_production(args, m04, m06, bb: str, device):
     # ------------------------------------------------------------------
     # PART 2: tr_no_janaf (N_train=1,711 dedicated JANAF leave-chemsys-out)
     # ------------------------------------------------------------------
-    df_janaf = pd.read_csv(os.path.join(args.data_dir, "nist_janaf_matched.csv"))
+    split_path = os.path.join(args.data_dir, "janaf_split.csv")
+    if not os.path.isfile(split_path):
+        split_path = os.path.join(args.data_dir, "nist_janaf_matched.csv")
+    df_janaf = pd.read_csv(split_path, usecols=["mp_id", "chemsys"])
     janaf_cs = set(df_janaf["chemsys"])
     janaf_ids = [m for m in df_janaf["mp_id"] if m in id_to_idx]
     tr_nj = np.array([i for i, cs in enumerate(df_all["chemsys"]) if (cs not in janaf_cs) and (not df_all.iloc[i]["is_high_id_ood"])], dtype=int)

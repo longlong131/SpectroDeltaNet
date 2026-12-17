@@ -1,0 +1,34 @@
+Benchmark,Potential,Model,F300 / Gδ300,S300,F800 / Gδ800,Δ300 vs Full [95% CI]
+MP-1309 Fvib,CHGNet,SDN-Scale-Wide,6.316,1.757,15.513,"+0.954 [+0.647, +1.271] (5/5)"
+MP-1309 Fvib,CHGNet,DM-LGBM-Rich,6.121,1.632,14.965,+0.759 (tree baseline)
+MP-1309 Fvib,CHGNet,SDN-Moment,5.562,1.473,13.552,"+0.201 [-0.046, +0.439] (3/5)"
+MP-1309 Fvib,CHGNet,SDN-Moment-SpecAux,5.607,1.472,13.624,"+0.245 [-0.027, +0.532] (3/5)"
+MP-1309 Fvib,CHGNet,SDN-Full,5.362,1.409,13.050,Reference (0.000)
+MP-1309 Fvib,MACE-MP-0,SDN-Scale-Wide,4.880,1.260,11.730,"+0.662 [+0.429, +0.907] (5/5)"
+MP-1309 Fvib,MACE-MP-0,DM-LGBM-Rich,4.598,1.158,10.950,+0.381 (tree baseline)
+MP-1309 Fvib,MACE-MP-0,SDN-Moment,4.303,1.122,10.399,"+0.086 [-0.090, +0.269] (3/5)"
+MP-1309 Fvib,MACE-MP-0,SDN-Moment-SpecAux,4.375,1.143,10.594,"+0.158 [-0.026, +0.345] (4/5)"
+MP-1309 Fvib,MACE-MP-0,SDN-Full,4.217,1.086,10.169,Reference (0.000)
+MP-1309 Fvib,MACE-MPA-0,SDN-Scale-Wide,3.497,0.878,8.347,"+0.034 [-0.093, +0.160] (2/5)"
+MP-1309 Fvib,MACE-MPA-0,DM-LGBM-Rich,3.572,0.871,8.380,+0.110 (tree baseline)
+MP-1309 Fvib,MACE-MPA-0,SDN-Moment,3.556,0.905,8.502,"+0.093 [-0.039, +0.223] (3/5)"
+MP-1309 Fvib,MACE-MPA-0,SDN-Moment-SpecAux,3.637,0.920,8.668,"+0.174 [+0.017, +0.342] (5/5)"
+MP-1309 Fvib,MACE-MPA-0,SDN-Full,3.463,0.874,8.284,Reference (0.000)
+JANAF-70 Gδ,CHGNet,SDN-Moment,4.162,1.340,11.420,"-0.239 [-0.898, +0.441]"
+JANAF-70 Gδ,CHGNet,SDN-Full,4.401,1.416,11.200,Reference (0.000)
+JANAF-70 Gδ,MACE-MP-0,SDN-Moment,2.797,0.900,8.454,"-0.308 [-0.778, +0.151]"
+JANAF-70 Gδ,MACE-MP-0,SDN-Full,3.106,1.000,8.809,Reference (0.000)
+JANAF-70 Gδ,MACE-MPA-0,SDN-Moment,3.640,1.171,9.842,"+0.450 [+0.093, +0.843]"
+JANAF-70 Gδ,MACE-MPA-0,SDN-Full,3.190,1.026,8.444,Reference (0.000)
+Han & Cheng 623,CHGNet,SDN-Moment,5.917,1.672,14.904,"+0.193 [-0.193, +0.577] (4/5)"
+Han & Cheng 623,CHGNet,SDN-Full,5.724,1.609,14.350,Reference (0.000)
+Han & Cheng 623,MACE-MP-0,SDN-Moment,4.931,1.407,12.509,"+0.308 [+0.051, +0.567] (4/5)"
+Han & Cheng 623,MACE-MP-0,SDN-Full,4.622,1.307,11.679,Reference (0.000)
+Han & Cheng 623,MACE-MPA-0,SDN-Moment,3.952,1.109,9.982,"+0.197 [+0.027, +0.367] (5/5)"
+Han & Cheng 623,MACE-MPA-0,SDN-Full,3.755,1.058,9.513,Reference (0.000)
+Petretto 240,CHGNet,SDN-Moment,5.889,1.721,15.435,"+0.099 [-0.434, +0.643] (2/5)"
+Petretto 240,CHGNet,SDN-Full,5.790,1.635,14.861,Reference (0.000)
+Petretto 240,MACE-MP-0,SDN-Moment,3.663,1.115,9.910,"+0.106 [-0.226, +0.435] (3/5)"
+Petretto 240,MACE-MP-0,SDN-Full,3.557,1.069,9.611,Reference (0.000)
+Petretto 240,MACE-MPA-0,SDN-Moment,3.279,1.006,9.046,"+0.162 [-0.087, +0.412] (3/5)"
+Petretto 240,MACE-MPA-0,SDN-Full,3.117,0.948,8.561,Reference (0.000)
